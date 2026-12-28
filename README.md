@@ -24,7 +24,7 @@ It is a single HTML page with no dependencies and no build step, and it works of
 
 Download or clone the repo and open `index.html` in a browser.
 
-It comes with one 30-second demo, *Chiang Mai Morning*, written for this project. Nobody sings on it: a synth plays one note per syllable, and each note bends to follow the Thai tone of that syllable.
+It comes with a 25-second demo, *Chiang Mai Morning*, written for this project. **The demo has no sound**: it shows how the lyrics follow the time, and all the controls work. Add your own songs to hear music.
 
 ## Keyboard
 
@@ -46,12 +46,12 @@ window.SONGS = [
     paiboon: "cháao wan mài tîi chiang-mài",
     english: "Chiang Mai Morning",
     artist: "ThaiKaraoke demo",
-    audio: "songs/chiang-mai-morning.m4a",
+    audio: "songs/my-song.m4a",             // or, for no sound: duration: 25
     cover: "songs/chiang-mai-morning.png",  // optional
     ratio: 1.7778,                          // cover width / height
     rows: [
       { paiboon: "", english: "[Intro]", thai: "", start: 0 },
-      { paiboon: "cháao wan mài tîi chiang-mài", english: "A new morning in Chiang Mai", thai: "เช้าวันใหม่ที่เชียงใหม่", start: 5.71 }
+      { paiboon: "cháao wan mài tîi chiang-mài", english: "A new morning in Chiang Mai", thai: "เช้าวันใหม่ที่เชียงใหม่", start: 1.5 }
     ]
   }
 ];
@@ -59,12 +59,13 @@ window.SONGS = [
 
 - `start` is in seconds, and rows go in time order.
 - A row with no Thai is a section label. If nothing is sung for a while after it, the player shows a countdown.
+- Without `audio`, set `duration` in seconds and the song plays silently.
 - Use M4A (AAC) or a constant-bitrate MP3. With variable-bitrate MP3s, browsers can land up to a second away from where they say they are, which puts the lyrics out of sync.
 
 Only publish songs and lyrics that you have the right to share.
 
 ## License
 
-The code and the demo song, including its lyrics and picture, are under the [MIT license](LICENSE).
+The code and the demo, including its lyrics and picture, are under the [MIT license](LICENSE).
 
 The page embeds subsets of [Montserrat](licenses/Montserrat-OFL.txt) and [Noto Sans Thai Looped](licenses/NotoSansThaiLooped-OFL.txt), both under the SIL Open Font License.

@@ -177,6 +177,19 @@ function toCues(rows){
   return out;
 }
 
+// A song without audio runs on a silent track of the given length, so every control still works.
+let silentUrl;
+function silence(seconds){
+  const rate = 8000, n = Math.round(seconds * rate), v = new DataView(new ArrayBuffer(44 + n));
+  const text = (at, t) => [...t].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+  text(0, 'RIFF'); v.setUint32(4, 36 + n, true); text(8, 'WAVEfmt '); v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate, true);
+  v.setUint16(32, 1, true); v.setUint16(34, 8, true); text(36, 'data'); v.setUint32(40, n, true);
+  new Uint8Array(v.buffer, 44).fill(128);
+  if (silentUrl) URL.revokeObjectURL(silentUrl);
+  return silentUrl = URL.createObjectURL(new Blob([v], {type: 'audio/wav'}));
+}
+
 function load(i, autoplay){
   song = SONGS[i]; cues = toCues(song.rows); active = -1; setRepeat(false);
   $('error').hidden = true;
@@ -201,7 +214,7 @@ function load(i, autoplay){
     return b;
   });
   $('cues').replaceChildren(...els);
-  audio.src = path(song.audio);
+  audio.src = song.audio ? path(song.audio) : silence(song.duration);
   seek.value = 0;
   render();
   if (autoplay) play();
